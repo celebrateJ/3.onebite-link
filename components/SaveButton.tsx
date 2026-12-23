@@ -2,7 +2,7 @@ export default function SaveButton() {
   return (
     <button
       type="submit"
-      className="h-11 cursor-pointer rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-80"
+      className="button-hover cursor-pointer rounded-[12px] bg-[var(--accent-strong)] px-6 py-3.5 text-[16px] font-bold text-white disabled:cursor-not-allowed disabled:bg-[var(--disabled-bg)] disabled:text-[var(--text-sub)]"
     >
       저장
     </button>

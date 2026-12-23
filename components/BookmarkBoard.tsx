@@ -9,9 +9,9 @@ type Props = {
 export default function BookmarkBoard({ title, bookmarks }: Props) {
   return (
     <>
-      <h1 className="mb-4 text-lg font-semibold">
+      <h1 className="mb-7 flex items-center gap-2.5 text-[26px] leading-[1.3] font-bold">
         {title}
-        <span className="ml-2 text-sm font-normal text-foreground/60">
+        <span className="shrink-0 rounded-[8px] bg-[var(--hover-bg)] px-2.5 py-1 text-[13px] leading-[1.4] font-bold text-[var(--accent-strong)]">
           {bookmarks.length}개
         </span>
       </h1>

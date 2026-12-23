@@ -4,7 +4,7 @@ export default function NewLinkButton() {
   return (
     <Link
       href="/new"
-      className="rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-80"
+      className="button-hover rounded-[12px] bg-[var(--accent-strong)] px-4 py-2 text-[14px] leading-[1.4] font-bold text-white"
     >
       + 새 링크
     </Link>

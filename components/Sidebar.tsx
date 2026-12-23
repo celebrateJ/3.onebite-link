@@ -17,10 +17,10 @@ export default function Sidebar({ folders, currentPath }: Props) {
   ];
 
   return (
-    <aside className="shrink-0 border-b border-foreground/10 p-3 md:w-56 md:border-r md:border-b-0 md:p-4">
+    <aside className="shrink-0 border-b border-[var(--border)] bg-[var(--surface)] px-3 py-3 md:w-56 md:border-r md:border-b-0 md:pt-9">
       <nav
         aria-label="폴더"
-        className="flex gap-1 overflow-x-auto md:sticky md:top-20 md:flex-col"
+        className="flex gap-1 overflow-x-auto md:sticky md:top-[92px] md:flex-col"
       >
         {items.map(({ label, href }) => (
           <SidebarItem

@@ -13,7 +13,7 @@ export default function LinkForm({ folders }: { folders: Folder[] }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex max-w-xl flex-col gap-5">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3.5 rounded-[16px] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)]">
       <LinkInput />
       <FolderSelect folders={folders} />
       <SaveButton />

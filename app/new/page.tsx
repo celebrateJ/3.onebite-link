@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function NewLinkPage() {
   return (
     <>
-      <h1 className="mb-4 text-lg font-semibold">새 링크</h1>
+      <h1 className="mb-7 text-[26px] leading-[1.3] font-bold">새 링크</h1>
       <LinkForm folders={folders} />
     </>
   );

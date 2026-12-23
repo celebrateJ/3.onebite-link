@@ -11,10 +11,10 @@ export default function SidebarItem({ label, href, isActive }: Props) {
     <Link
       href={href}
       aria-current={isActive ? "page" : undefined}
-      className={`shrink-0 rounded-lg px-3 py-2 text-sm transition-colors ${
+      className={`item-hover shrink-0 rounded-[12px] px-3.5 py-2.5 text-[14px] leading-[1.4] font-bold ${
         isActive
-          ? "bg-foreground/10 font-semibold"
-          : "text-foreground/70 hover:bg-foreground/5"
+          ? "bg-[var(--hover-bg)] text-[var(--accent-strong)]"
+          : "text-[var(--text-sub)]"
       }`}
     >
       {label}
