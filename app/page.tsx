@@ -1,6 +1,5 @@
-import BookmarkBoard from "@/components/BookmarkBoard";
-import { bookmarks } from "@/lib/bookmarks";
+import AllBoard from "@/components/AllBoard";
 
 export default function Home() {
-  return <BookmarkBoard title="All" bookmarks={bookmarks} />;
+  return <AllBoard />;
 }

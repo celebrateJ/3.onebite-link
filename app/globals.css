@@ -115,3 +115,7 @@ body {
 .field:focus {
   border-color: var(--accent);
 }
+
+.field[aria-invalid="true"] {
+  border-color: var(--error);
+}

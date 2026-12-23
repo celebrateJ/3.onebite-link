@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import ActiveSidebar from "@/components/ActiveSidebar";
+import BookmarksProvider from "@/components/BookmarksProvider";
 import FoldersProvider from "@/components/FoldersProvider";
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
-import { folders } from "@/lib/bookmarks";
+import { bookmarks, folders } from "@/lib/bookmarks";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,15 +18,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ko" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <FoldersProvider initialFolders={folders}>
-          <Header />
-          <div className="flex flex-1 flex-col md:flex-row">
-            <Suspense fallback={<Sidebar folders={folders} />}>
-              <ActiveSidebar />
-            </Suspense>
-            <main className="min-w-0 flex-1 px-5 pt-9 pb-16">
-              <div className="mx-auto max-w-[640px]">{children}</div>
-            </main>
-          </div>
+          <BookmarksProvider initialBookmarks={bookmarks}>
+            <Header />
+            <div className="flex flex-1 flex-col md:flex-row">
+              <Suspense fallback={<Sidebar folders={folders} />}>
+                <ActiveSidebar />
+              </Suspense>
+              <main className="min-w-0 flex-1 px-5 pt-9 pb-16">
+                <div className="mx-auto max-w-[640px]">{children}</div>
+              </main>
+            </div>
+          </BookmarksProvider>
         </FoldersProvider>
       </body>
     </html>

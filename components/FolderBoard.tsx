@@ -1,17 +1,13 @@
 "use client";
 
-import type { Bookmark } from "@/lib/bookmarks";
 import BookmarkBoard from "./BookmarkBoard";
+import { useBookmarks } from "./BookmarksProvider";
 import { useFolders } from "./FoldersProvider";
 
-type Props = {
-  id: string;
-  bookmarks: Bookmark[];
-};
-
-// 폴더 추가·삭제는 서버가 모르므로 클라이언트 상태에서 폴더를 찾는다
-export default function FolderBoard({ id, bookmarks }: Props) {
+// 화면에서 바꾼 폴더와 링크는 서버가 모르므로 클라이언트 상태에서 찾는다
+export default function FolderBoard({ id }: { id: string }) {
   const { folders } = useFolders();
+  const { bookmarks } = useBookmarks();
   const folder = folders.find((folder) => folder.id === id);
 
   if (!folder) {
@@ -22,5 +18,10 @@ export default function FolderBoard({ id, bookmarks }: Props) {
     );
   }
 
-  return <BookmarkBoard title={folder.name} bookmarks={bookmarks} />;
+  return (
+    <BookmarkBoard
+      title={folder.name}
+      bookmarks={bookmarks.filter(({ folderId }) => folderId === id)}
+    />
+  );
 }

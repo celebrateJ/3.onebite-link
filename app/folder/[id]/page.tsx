@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import FolderBoard from "@/components/FolderBoard";
-import { bookmarks, folders } from "@/lib/bookmarks";
+import { folders } from "@/lib/bookmarks";
 
 type Props = PageProps<"/folder/[id]">;
 
@@ -25,12 +25,5 @@ export default function FolderPage({ params }: Props) {
 }
 
 async function FolderContent({ params }: Pick<Props, "params">) {
-  const { id } = await params;
-
-  return (
-    <FolderBoard
-      id={id}
-      bookmarks={bookmarks.filter(({ folderId }) => folderId === id)}
-    />
-  );
+  return <FolderBoard id={(await params).id} />;
 }
