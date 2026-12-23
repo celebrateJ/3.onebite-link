@@ -9,10 +9,11 @@ type Props = {
 
 export default function Sidebar({ folders, currentPath }: Props) {
   const items = [
-    { label: "All", href: "/" },
-    ...folders.map(({ id, name }) => ({
-      label: name,
-      href: `/folder/${encodeURIComponent(id)}`,
+    { label: "All", href: "/", folder: undefined },
+    ...folders.map((folder) => ({
+      label: folder.name,
+      href: `/folder/${encodeURIComponent(folder.id)}`,
+      folder,
     })),
   ];
 
@@ -22,12 +23,13 @@ export default function Sidebar({ folders, currentPath }: Props) {
         aria-label="폴더"
         className="flex gap-1 overflow-x-auto md:sticky md:top-[92px] md:flex-col"
       >
-        {items.map(({ label, href }) => (
+        {items.map(({ label, href, folder }) => (
           <SidebarItem
             key={href}
             label={label}
             href={href}
             isActive={href === currentPath}
+            folder={folder}
           />
         ))}
       </nav>
