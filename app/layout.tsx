@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
+import ActiveSidebar from "@/components/ActiveSidebar";
+import Header from "@/components/Header";
+import Sidebar from "@/components/Sidebar";
+import { folders } from "@/lib/bookmarks";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,17 +18,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "pomodoro",
-  description: "Pomodoro timer",
+  title: "한입 링크",
+  description: "링크를 폴더별로 모아 보는 북마크 서비스",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="ko"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Header />
+        <div className="flex flex-1 flex-col md:flex-row">
+          <Suspense fallback={<Sidebar folders={folders} />}>
+            <ActiveSidebar folders={folders} />
+          </Suspense>
+          <main className="min-w-0 flex-1 p-4 sm:p-6">{children}</main>
+        </div>
+      </body>
     </html>
   );
 }

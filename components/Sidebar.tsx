@@ -1,0 +1,36 @@
+import type { Folder } from "@/lib/bookmarks";
+import SidebarItem from "./SidebarItem";
+
+type Props = {
+  folders: Folder[];
+  // 이 경로와 일치하는 항목을 선택된 상태로 표시한다
+  currentPath?: string;
+};
+
+export default function Sidebar({ folders, currentPath }: Props) {
+  const items = [
+    { label: "All", href: "/" },
+    ...folders.map(({ id, name }) => ({
+      label: name,
+      href: `/folder/${encodeURIComponent(id)}`,
+    })),
+  ];
+
+  return (
+    <aside className="shrink-0 border-b border-foreground/10 p-3 md:w-56 md:border-r md:border-b-0 md:p-4">
+      <nav
+        aria-label="폴더"
+        className="flex gap-1 overflow-x-auto md:sticky md:top-20 md:flex-col"
+      >
+        {items.map(({ label, href }) => (
+          <SidebarItem
+            key={href}
+            label={label}
+            href={href}
+            isActive={href === currentPath}
+          />
+        ))}
+      </nav>
+    </aside>
+  );
+}
