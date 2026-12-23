@@ -17,7 +17,7 @@ export default function DeleteLinkButton({ bookmark }: { bookmark: Bookmark }) {
         iconPath={TRASH_ICON}
         variant="delete"
         onClick={() => setIsOpen(true)}
-        className="absolute top-3 right-3 bg-[var(--surface)] shadow-[var(--shadow-card-hover)]"
+        className="bg-[var(--surface)] shadow-[var(--shadow-card-hover)]"
       />
       {isOpen && (
         <DeleteModal

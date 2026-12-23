@@ -3,6 +3,9 @@
 export const TRASH_ICON =
   "M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1L5 6M10 11v6M14 11v6";
 
+export const PENCIL_ICON =
+  "M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3ZM14.5 5.5l4 4";
+
 type Props = {
   label: string;
   // 24x24 viewBox 기준 아이콘 path

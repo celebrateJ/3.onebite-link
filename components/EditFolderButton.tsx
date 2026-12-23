@@ -4,10 +4,7 @@ import { useState } from "react";
 import type { Folder } from "@/lib/bookmarks";
 import FolderNameModal from "./FolderNameModal";
 import { useFolders } from "./FoldersProvider";
-import IconActionButton from "./IconActionButton";
-
-const PENCIL_ICON =
-  "M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3ZM14.5 5.5l4 4";
+import IconActionButton, { PENCIL_ICON } from "./IconActionButton";
 
 export default function EditFolderButton({ folder }: { folder: Folder }) {
   const { renameFolder } = useFolders();

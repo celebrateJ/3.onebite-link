@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import CancelButton from "./CancelButton";
+import { FIELD_CLASS, LABEL_CLASS } from "./fieldStyles";
 import Modal from "./Modal";
 import SaveButton from "./SaveButton";
 
@@ -37,7 +38,7 @@ export default function FolderNameModal({
   return (
     <Modal dialogRef={dialogRef} title={title} onClose={onClose}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-        <label className="flex flex-col gap-2 text-[13px] leading-[1.4] font-bold">
+        <label className={LABEL_CLASS}>
           폴더 이름
           <input
             type="text"
@@ -47,7 +48,7 @@ export default function FolderNameModal({
             required
             autoComplete="off"
             placeholder="폴더 이름을 입력하세요"
-            className="field w-full rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 text-[16px] leading-[1.6] font-normal outline-none placeholder:text-[var(--placeholder)]"
+            className={FIELD_CLASS}
           />
         </label>
         <div className="grid grid-cols-2 gap-3">

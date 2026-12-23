@@ -1,19 +1,30 @@
-export default function LinkInput({ error }: { error?: string }) {
+import { useId } from "react";
+import { FIELD_CLASS, LABEL_CLASS } from "./fieldStyles";
+
+type Props = {
+  defaultValue?: string;
+  error?: string;
+};
+
+export default function LinkInput({ defaultValue, error }: Props) {
+  const errorId = useId();
+
   return (
-    <label className="flex flex-col gap-2 text-[13px] leading-[1.4] font-bold">
+    <label className={LABEL_CLASS}>
       링크
       <input
         type="url"
         name="url"
         required
+        defaultValue={defaultValue}
         aria-invalid={Boolean(error)}
-        aria-describedby={error ? "link-error" : undefined}
+        aria-describedby={error ? errorId : undefined}
         placeholder="https://example.com"
-        className="field w-full rounded-[10px] border border-[var(--border)] bg-[var(--surface)] py-3 text-[16px] leading-[1.6] font-normal outline-none px-3.5 placeholder:text-[var(--placeholder)]"
+        className={FIELD_CLASS}
       />
       {error && (
         <span
-          id="link-error"
+          id={errorId}
           role="alert"
           className="font-normal text-[var(--error)]"
         >
