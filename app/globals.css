@@ -13,7 +13,9 @@
   --accent-strong: #1a9994;
   --accent-strong-hover: #178884;
   --hover-bg: #e9f9f8;
+  --hover-bg-strong: #dcf4f3;
   --disabled-bg: #eeeeee;
+  --backdrop: rgba(0, 0, 0, 0.4);
   --shadow-nav: 0 1px 0 rgba(0, 0, 0, 0.06);
   --shadow-card: 0 1px 6px rgba(0, 0, 0, 0.06);
   --shadow-card-hover: 0 2px 10px rgba(0, 0, 0, 0.1);
@@ -32,7 +34,8 @@ body {
 }
 
 /* 인터랙션 상태 */
-.button-hover {
+.button-hover,
+.button-secondary-hover {
   transition:
     background-color 0.2s ease,
     transform 0.2s ease;
@@ -42,7 +45,12 @@ body {
   background-color: var(--accent-strong-hover);
 }
 
-.button-hover:active:not(:disabled) {
+.button-secondary-hover:hover {
+  background-color: var(--hover-bg-strong);
+}
+
+.button-hover:active:not(:disabled),
+.button-secondary-hover:active {
   transform: scale(0.97);
 }
 

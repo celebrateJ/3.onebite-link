@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import ActiveSidebar from "@/components/ActiveSidebar";
+import FoldersProvider from "@/components/FoldersProvider";
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
 import { folders } from "@/lib/bookmarks";
@@ -15,15 +16,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
-        <Header />
-        <div className="flex flex-1 flex-col md:flex-row">
-          <Suspense fallback={<Sidebar folders={folders} />}>
-            <ActiveSidebar folders={folders} />
-          </Suspense>
-          <main className="min-w-0 flex-1 px-5 pt-9 pb-16">
-            <div className="mx-auto max-w-[640px]">{children}</div>
-          </main>
-        </div>
+        <FoldersProvider initialFolders={folders}>
+          <Header />
+          <div className="flex flex-1 flex-col md:flex-row">
+            <Suspense fallback={<Sidebar folders={folders} />}>
+              <ActiveSidebar />
+            </Suspense>
+            <main className="min-w-0 flex-1 px-5 pt-9 pb-16">
+              <div className="mx-auto max-w-[640px]">{children}</div>
+            </main>
+          </div>
+        </FoldersProvider>
       </body>
     </html>
   );

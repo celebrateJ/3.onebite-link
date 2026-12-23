@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import AddedFolderBoard from "@/components/AddedFolderBoard";
 import BookmarkBoard from "@/components/BookmarkBoard";
 import { bookmarks, folders } from "@/lib/bookmarks";
 
@@ -27,8 +27,9 @@ export default function FolderPage({ params }: Props) {
 }
 
 async function FolderContent({ params }: Pick<Props, "params">) {
-  const folder = findFolder((await params).id);
-  if (!folder) notFound();
+  const { id } = await params;
+  const folder = findFolder(id);
+  if (!folder) return <AddedFolderBoard id={id} />;
 
   return (
     <BookmarkBoard
