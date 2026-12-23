@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import NewFolderModal from "./NewFolderModal";
+import FolderNameModal from "./FolderNameModal";
+import { useFolders } from "./FoldersProvider";
 
 export default function NewFolderButton() {
+  const { addFolder } = useFolders();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -15,7 +17,13 @@ export default function NewFolderButton() {
       >
         + 새 폴더
       </button>
-      {isOpen && <NewFolderModal onClose={() => setIsOpen(false)} />}
+      {isOpen && (
+        <FolderNameModal
+          title="새 폴더"
+          onSave={addFolder}
+          onClose={() => setIsOpen(false)}
+        />
+      )}
     </>
   );
 }

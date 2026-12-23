@@ -7,6 +7,7 @@ import type { Folder } from "@/lib/bookmarks";
 type FoldersContextValue = {
   folders: Folder[];
   addFolder: (name: string) => void;
+  renameFolder: (id: string, name: string) => void;
   deleteFolder: (id: string) => void;
 };
 
@@ -20,10 +21,16 @@ type Props = {
 export default function FoldersProvider({ initialFolders, children }: Props) {
   const [folders, setFolders] = useState(initialFolders);
 
-  // TODO: 백엔드 연동 시 저장·삭제 요청으로 교체 (지금은 새로고침하면 초기화된다)
+  // TODO: 백엔드 연동 시 저장·수정·삭제 요청으로 교체 (지금은 새로고침하면 초기화된다)
   const addFolder = (name: string) => {
     const folder = { id: crypto.randomUUID(), name };
     setFolders((prev) => [...prev, folder]);
+  };
+
+  const renameFolder = (id: string, name: string) => {
+    setFolders((prev) =>
+      prev.map((folder) => (folder.id === id ? { ...folder, name } : folder)),
+    );
   };
 
   const deleteFolder = (id: string) => {
@@ -31,7 +38,9 @@ export default function FoldersProvider({ initialFolders, children }: Props) {
   };
 
   return (
-    <FoldersContext value={{ folders, addFolder, deleteFolder }}>
+    <FoldersContext
+      value={{ folders, addFolder, renameFolder, deleteFolder }}
+    >
       {children}
     </FoldersContext>
   );

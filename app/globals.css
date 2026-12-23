@@ -81,25 +81,29 @@ body {
   background-color: var(--hover-bg);
 }
 
-.folder-delete {
+.folder-action {
   opacity: 0;
   transition:
     opacity 0.2s ease,
     color 0.2s ease;
 }
 
-.sidebar-item:hover .folder-delete,
-.folder-delete:focus-visible {
+.sidebar-item:hover .folder-action,
+.folder-action:focus-visible {
   opacity: 1;
 }
 
-.folder-delete:hover {
+.folder-action-edit:hover {
+  color: var(--accent-strong);
+}
+
+.folder-action-delete:hover {
   color: var(--error);
 }
 
 /* 마우스를 올릴 수 없는 터치 기기에서는 항상 보여준다 */
 @media (hover: none) {
-  .folder-delete {
+  .folder-action {
     opacity: 1;
   }
 }

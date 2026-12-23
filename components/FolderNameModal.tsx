@@ -3,14 +3,25 @@
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import CancelButton from "./CancelButton";
-import { useFolders } from "./FoldersProvider";
 import Modal from "./Modal";
 import SaveButton from "./SaveButton";
 
-export default function NewFolderModal({ onClose }: { onClose: () => void }) {
-  const { addFolder } = useFolders();
+type Props = {
+  title: string;
+  initialName?: string;
+  onSave: (name: string) => void;
+  onClose: () => void;
+};
+
+// 폴더 추가와 수정에서 함께 쓰는 이름 입력 모달
+export default function FolderNameModal({
+  title,
+  initialName = "",
+  onSave,
+  onClose,
+}: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(initialName);
   const trimmedName = name.trim();
 
   const close = () => dialogRef.current?.close();
@@ -19,12 +30,12 @@ export default function NewFolderModal({ onClose }: { onClose: () => void }) {
     e.preventDefault();
     if (!trimmedName) return;
 
-    addFolder(trimmedName);
+    onSave(trimmedName);
     close();
   };
 
   return (
-    <Modal dialogRef={dialogRef} title="새 폴더" onClose={onClose}>
+    <Modal dialogRef={dialogRef} title={title} onClose={onClose}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
         <label className="flex flex-col gap-2 text-[13px] leading-[1.4] font-bold">
           폴더 이름
@@ -32,6 +43,7 @@ export default function NewFolderModal({ onClose }: { onClose: () => void }) {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            onFocus={(e) => e.target.select()}
             required
             autoComplete="off"
             placeholder="폴더 이름을 입력하세요"
