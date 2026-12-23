@@ -67,7 +67,7 @@ body {
   transition: box-shadow 0.2s ease;
 }
 
-.card-hover:hover {
+.link-card:hover .card-hover {
   box-shadow: var(--shadow-card-hover);
 }
 
@@ -81,29 +81,30 @@ body {
   background-color: var(--hover-bg);
 }
 
-.folder-action {
+.icon-action {
   opacity: 0;
   transition:
     opacity 0.2s ease,
     color 0.2s ease;
 }
 
-.sidebar-item:hover .folder-action,
-.folder-action:focus-visible {
+.sidebar-item:hover .icon-action,
+.link-card:hover .icon-action,
+.icon-action:focus-visible {
   opacity: 1;
 }
 
-.folder-action-edit:hover {
+.icon-action-edit:hover {
   color: var(--accent-strong);
 }
 
-.folder-action-delete:hover {
+.icon-action-delete:hover {
   color: var(--error);
 }
 
 /* 마우스를 올릴 수 없는 터치 기기에서는 항상 보여준다 */
 @media (hover: none) {
-  .folder-action {
+  .icon-action {
     opacity: 1;
   }
 }

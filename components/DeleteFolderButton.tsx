@@ -3,10 +3,7 @@
 import { useState } from "react";
 import type { Folder } from "@/lib/bookmarks";
 import DeleteFolderModal from "./DeleteFolderModal";
-import FolderActionButton from "./FolderActionButton";
-
-const TRASH_ICON =
-  "M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1L5 6M10 11v6M14 11v6";
+import IconActionButton, { TRASH_ICON } from "./IconActionButton";
 
 type Props = {
   folder: Folder;
@@ -18,7 +15,7 @@ export default function DeleteFolderButton({ folder, isActive }: Props) {
 
   return (
     <>
-      <FolderActionButton
+      <IconActionButton
         label={`${folder.name} 폴더 삭제`}
         iconPath={TRASH_ICON}
         variant="delete"

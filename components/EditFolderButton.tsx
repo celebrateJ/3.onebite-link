@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import type { Folder } from "@/lib/bookmarks";
-import FolderActionButton from "./FolderActionButton";
 import FolderNameModal from "./FolderNameModal";
 import { useFolders } from "./FoldersProvider";
+import IconActionButton from "./IconActionButton";
 
 const PENCIL_ICON =
   "M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3ZM14.5 5.5l4 4";
@@ -15,7 +15,7 @@ export default function EditFolderButton({ folder }: { folder: Folder }) {
 
   return (
     <>
-      <FolderActionButton
+      <IconActionButton
         label={`${folder.name} 폴더 수정`}
         iconPath={PENCIL_ICON}
         variant="edit"
