@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import type { Bookmark } from "@/lib/bookmarks";
 import EditLinkModal from "./EditLinkModal";
 import IconActionButton, { PENCIL_ICON } from "./IconActionButton";
@@ -18,7 +18,9 @@ export default function EditLinkButton({ bookmark }: { bookmark: Bookmark }) {
         className="bg-[var(--surface)] shadow-[var(--shadow-card-hover)]"
       />
       {isOpen && (
-        <EditLinkModal bookmark={bookmark} onClose={() => setIsOpen(false)} />
+        <Suspense>
+          <EditLinkModal bookmark={bookmark} onClose={() => setIsOpen(false)} />
+        </Suspense>
       )}
     </>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import CancelButton from "./CancelButton";
 import { FIELD_CLASS, LABEL_CLASS } from "./fieldStyles";
@@ -10,7 +10,7 @@ import SaveButton from "./SaveButton";
 type Props = {
   title: string;
   initialName?: string;
-  onSave: (name: string) => void;
+  onSave: (name: string) => void | Promise<void>;
   onClose: () => void;
 };
 
@@ -23,16 +23,28 @@ export default function FolderNameModal({
 }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [name, setName] = useState(initialName);
+  const [isPending, setIsPending] = useState(false);
+  const [error, setError] = useState("");
+  const errorId = useId();
   const trimmedName = name.trim();
 
   const close = () => dialogRef.current?.close();
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!trimmedName) return;
+    // 저장이 끝나기 전에 다시 제출되면 폴더가 여러 개 추가되므로 막는다
+    if (!trimmedName || isPending) return;
 
-    onSave(trimmedName);
-    close();
+    setIsPending(true);
+    setError("");
+    try {
+      await onSave(trimmedName);
+      close();
+    } catch {
+      setError("폴더를 저장하지 못했어요. 다시 시도해 주세요.");
+    } finally {
+      setIsPending(false);
+    }
   };
 
   return (
@@ -48,12 +60,26 @@ export default function FolderNameModal({
             required
             autoComplete="off"
             placeholder="폴더 이름을 입력하세요"
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? errorId : undefined}
             className={FIELD_CLASS}
           />
+          {error && (
+            <span
+              id={errorId}
+              role="alert"
+              className="font-normal text-[var(--error)]"
+            >
+              {error}
+            </span>
+          )}
         </label>
         <div className="grid grid-cols-2 gap-3">
           <CancelButton onClick={close} />
-          <SaveButton disabled={!trimmedName} />
+          <SaveButton
+            label={isPending ? "저장하는 중…" : "저장"}
+            disabled={!trimmedName || isPending}
+          />
         </div>
       </form>
     </Modal>

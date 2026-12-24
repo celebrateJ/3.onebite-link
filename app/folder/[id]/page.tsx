@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import FolderBoard from "@/components/FolderBoard";
-import { folders } from "@/lib/bookmarks";
+import { getFolders } from "@/lib/folders";
 
 type Props = PageProps<"/folder/[id]">;
 
-export function generateStaticParams() {
-  return folders.map(({ id }) => ({ id }));
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
+  const folders = await getFolders();
   const folder = folders.find((folder) => folder.id === id);
 
   return folder ? { title: `${folder.name} | 한입 링크` } : {};

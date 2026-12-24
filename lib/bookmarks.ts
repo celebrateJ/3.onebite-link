@@ -13,13 +13,6 @@ export type Bookmark = {
 };
 
 // TODO: 백엔드 연동 전까지 사용하는 목 데이터
-export const folders: Folder[] = [
-  { id: "dev", name: "개발" },
-  { id: "design", name: "디자인" },
-  { id: "reading", name: "읽을거리" },
-  { id: "tools", name: "도구" },
-];
-
 export const bookmarks: Bookmark[] = [
   {
     id: "1",

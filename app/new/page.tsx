@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import LinkForm from "@/components/LinkForm";
 
 export const metadata: Metadata = {
@@ -9,7 +10,9 @@ export default function NewLinkPage() {
   return (
     <>
       <h1 className="mb-7 text-[26px] leading-[1.3] font-bold">새 링크</h1>
-      <LinkForm />
+      <Suspense>
+        <LinkForm />
+      </Suspense>
     </>
   );
 }
