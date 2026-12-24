@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { renameFolder } from "@/app/actions/folders";
 import type { Folder } from "@/lib/bookmarks";
 import FolderNameModal from "./FolderNameModal";
-import { useFolders } from "./FoldersProvider";
 import IconActionButton, { PENCIL_ICON } from "./IconActionButton";
 
 export default function EditFolderButton({ folder }: { folder: Folder }) {
-  const { renameFolder } = useFolders();
   const [isOpen, setIsOpen] = useState(false);
 
   return (

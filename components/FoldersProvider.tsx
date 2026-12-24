@@ -6,9 +6,7 @@ import type { Folder } from "@/lib/bookmarks";
 
 type FoldersContextValue = {
   foldersPromise: Promise<Folder[]>;
-  renamedFolders: Record<string, string>;
   deletedIds: string[];
-  renameFolder: (id: string, name: string) => void;
   deleteFolder: (id: string) => void;
 };
 
@@ -20,15 +18,8 @@ type Props = {
 };
 
 export default function FoldersProvider({ foldersPromise, children }: Props) {
-  // TODO: 백엔드 연동 시 수정·삭제 요청으로 교체 (지금은 새로고침하면 초기화된다)
-  const [renamedFolders, setRenamedFolders] = useState<Record<string, string>>(
-    {},
-  );
+  // TODO: 백엔드 연동 시 삭제 요청으로 교체 (지금은 새로고침하면 초기화된다)
   const [deletedIds, setDeletedIds] = useState<string[]>([]);
-
-  const renameFolder = (id: string, name: string) => {
-    setRenamedFolders((prev) => ({ ...prev, [id]: name }));
-  };
 
   const deleteFolder = (id: string) => {
     setDeletedIds((prev) => [...prev, id]);
@@ -36,13 +27,7 @@ export default function FoldersProvider({ foldersPromise, children }: Props) {
 
   return (
     <FoldersContext
-      value={{
-        foldersPromise,
-        renamedFolders,
-        deletedIds,
-        renameFolder,
-        deleteFolder,
-      }}
+      value={{ foldersPromise, deletedIds, deleteFolder }}
     >
       {children}
     </FoldersContext>
@@ -56,10 +41,10 @@ export function useFolders() {
     throw new Error("useFolders는 FoldersProvider 안에서 사용해야 합니다.");
   }
 
-  const { foldersPromise, renamedFolders, deletedIds, ...actions } = context;
-  const folders = use(foldersPromise)
-    .filter(({ id }) => !deletedIds.includes(id))
-    .map(({ id, name }) => ({ id, name: renamedFolders[id] ?? name }));
+  const { foldersPromise, deletedIds, deleteFolder } = context;
+  const folders = use(foldersPromise).filter(
+    ({ id }) => !deletedIds.includes(id),
+  );
 
-  return { folders, ...actions };
+  return { folders, deleteFolder };
 }
