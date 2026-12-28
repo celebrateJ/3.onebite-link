@@ -52,13 +52,13 @@ body {
   background-color: var(--hover-bg-strong);
 }
 
-.button-danger-hover:hover {
+.button-danger-hover:hover:not(:disabled) {
   background-color: var(--error-hover);
 }
 
 .button-hover:active:not(:disabled),
 .button-secondary-hover:active,
-.button-danger-hover:active {
+.button-danger-hover:active:not(:disabled) {
   transform: scale(0.97);
 }
 

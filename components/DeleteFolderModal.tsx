@@ -2,9 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { startTransition } from "react";
+import { deleteFolder } from "@/app/actions/folders";
 import type { Folder } from "@/lib/bookmarks";
 import DeleteModal from "./DeleteModal";
-import { useFolders } from "./FoldersProvider";
 
 type Props = {
   folder: Folder;
@@ -14,14 +14,14 @@ type Props = {
 };
 
 export default function DeleteFolderModal({ folder, isActive, onClose }: Props) {
-  const { deleteFolder } = useFolders();
   const router = useRouter();
 
-  const handleDelete = () => {
-    // 이동과 삭제를 함께 반영해 삭제된 폴더 화면이 잠깐 보이지 않게 한다
+  const handleDelete = async () => {
+    await deleteFolder(folder.id);
+    // 이동과 목록 갱신을 함께 반영해 삭제된 폴더 화면이 잠깐 보이지 않게 한다
     startTransition(() => {
       if (isActive) router.replace("/");
-      deleteFolder(folder.id);
+      router.refresh();
     });
   };
 

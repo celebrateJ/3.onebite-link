@@ -35,3 +35,10 @@ export async function renameFolder(id: string, name: string) {
   // 사이드바와 폴더 페이지가 바뀐 이름을 다시 불러오게 한다
   refresh();
 }
+
+// 보고 있던 폴더를 삭제하면 화면 이동도 필요하므로 목록 갱신은 호출한 쪽에서 함께 처리한다
+export async function deleteFolder(id: string) {
+  const supabase = createClient(await cookies());
+  const { error } = await supabase.from("folders").delete().eq("id", id);
+  if (error) throw new Error(`폴더 삭제 실패: ${error.message}`);
+}
