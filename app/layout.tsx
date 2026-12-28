@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import ActiveSidebar from "@/components/ActiveSidebar";
-import BookmarksProvider from "@/components/BookmarksProvider";
-import FoldersProvider from "@/components/FoldersProvider";
-import Header from "@/components/Header";
-import Sidebar from "@/components/Sidebar";
+import ActiveSidebar from "@/components/layout/ActiveSidebar";
+import BookmarksProvider from "@/components/link/BookmarksProvider";
+import FoldersProvider from "@/components/folder/FoldersProvider";
+import Header from "@/components/layout/Header";
+import Sidebar from "@/components/layout/Sidebar";
 import { getFolders } from "@/lib/folders";
 import { getLinks } from "@/lib/links";
 import "./globals.css";

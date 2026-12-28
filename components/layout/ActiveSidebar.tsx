@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useFolders } from "./FoldersProvider";
+import { useFolders } from "@/components/folder/FoldersProvider";
 import Sidebar from "./Sidebar";
 
 // 현재 경로와 폴더 목록을 읽어 Sidebar에 전달한다

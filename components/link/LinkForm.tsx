@@ -5,10 +5,10 @@ import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { createLink } from "@/app/actions/links";
 import { fetchOpenGraph, getLinkErrorMessage } from "@/lib/fetch-open-graph";
-import FolderSelect from "./FolderSelect";
-import { useFolders } from "./FoldersProvider";
+import FolderSelect from "@/components/folder/FolderSelect";
+import { useFolders } from "@/components/folder/FoldersProvider";
 import LinkInput from "./LinkInput";
-import SaveButton from "./SaveButton";
+import SaveButton from "@/components/common/SaveButton";
 
 export default function LinkForm() {
   const { folders } = useFolders();

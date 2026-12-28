@@ -1,5 +1,5 @@
 import type { Folder } from "@/lib/bookmarks";
-import { FIELD_CLASS, LABEL_CLASS } from "./fieldStyles";
+import { FIELD_CLASS, LABEL_CLASS } from "@/components/common/fieldStyles";
 
 type Props = {
   folders: Folder[];

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import FolderBoard from "@/components/FolderBoard";
+import FolderBoard from "@/components/board/FolderBoard";
 import { getFolders } from "@/lib/folders";
 
 type Props = PageProps<"/folder/[id]">;

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import LinkForm from "@/components/LinkForm";
+import LinkForm from "@/components/link/LinkForm";
 
 export const metadata: Metadata = {
   title: "새 링크 | 한입 링크",

@@ -5,13 +5,13 @@ import type { FormEvent } from "react";
 import type { Bookmark } from "@/lib/bookmarks";
 import { fetchOpenGraph, getLinkErrorMessage } from "@/lib/fetch-open-graph";
 import { useBookmarks } from "./BookmarksProvider";
-import CancelButton from "./CancelButton";
-import { FIELD_CLASS, LABEL_CLASS } from "./fieldStyles";
-import FolderSelect from "./FolderSelect";
-import { useFolders } from "./FoldersProvider";
+import CancelButton from "@/components/common/CancelButton";
+import { FIELD_CLASS, LABEL_CLASS } from "@/components/common/fieldStyles";
+import FolderSelect from "@/components/folder/FolderSelect";
+import { useFolders } from "@/components/folder/FoldersProvider";
 import LinkInput from "./LinkInput";
-import Modal from "./Modal";
-import SaveButton from "./SaveButton";
+import Modal from "@/components/common/Modal";
+import SaveButton from "@/components/common/SaveButton";
 
 type Props = {
   bookmark: Bookmark;

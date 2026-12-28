@@ -4,7 +4,7 @@ import { useState } from "react";
 import { renameFolder } from "@/app/actions/folders";
 import type { Folder } from "@/lib/bookmarks";
 import FolderNameModal from "./FolderNameModal";
-import IconActionButton, { PENCIL_ICON } from "./IconActionButton";
+import IconActionButton, { PENCIL_ICON } from "@/components/common/IconActionButton";
 
 export default function EditFolderButton({ folder }: { folder: Folder }) {
   const [isOpen, setIsOpen] = useState(false);

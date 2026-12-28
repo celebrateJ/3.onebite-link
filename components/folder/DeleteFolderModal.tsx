@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { startTransition } from "react";
 import { deleteFolder } from "@/app/actions/folders";
 import type { Folder } from "@/lib/bookmarks";
-import DeleteModal from "./DeleteModal";
+import DeleteModal from "@/components/common/DeleteModal";
 
 type Props = {
   folder: Folder;

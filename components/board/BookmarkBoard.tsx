@@ -1,5 +1,5 @@
 import type { Bookmark } from "@/lib/bookmarks";
-import LinkGrid from "./LinkGrid";
+import LinkGrid from "@/components/link/LinkGrid";
 
 type Props = {
   title: string;

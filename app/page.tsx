@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import AllBoard from "@/components/AllBoard";
+import AllBoard from "@/components/board/AllBoard";
 
 export default function Home() {
   return (

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import NewFolderButton from "./NewFolderButton";
-import NewLinkButton from "./NewLinkButton";
+import NewFolderButton from "@/components/folder/NewFolderButton";
+import NewLinkButton from "@/components/link/NewLinkButton";
 
 export default function Header() {
   return (

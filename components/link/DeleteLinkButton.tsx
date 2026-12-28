@@ -3,8 +3,8 @@
 import { useState } from "react";
 import type { Bookmark } from "@/lib/bookmarks";
 import { useBookmarks } from "./BookmarksProvider";
-import DeleteModal from "./DeleteModal";
-import IconActionButton, { TRASH_ICON } from "./IconActionButton";
+import DeleteModal from "@/components/common/DeleteModal";
+import IconActionButton, { TRASH_ICON } from "@/components/common/IconActionButton";
 
 export default function DeleteLinkButton({ bookmark }: { bookmark: Bookmark }) {
   const { deleteBookmark } = useBookmarks();

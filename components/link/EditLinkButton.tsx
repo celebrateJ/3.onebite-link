@@ -3,7 +3,7 @@
 import { Suspense, useState } from "react";
 import type { Bookmark } from "@/lib/bookmarks";
 import EditLinkModal from "./EditLinkModal";
-import IconActionButton, { PENCIL_ICON } from "./IconActionButton";
+import IconActionButton, { PENCIL_ICON } from "@/components/common/IconActionButton";
 
 export default function EditLinkButton({ bookmark }: { bookmark: Bookmark }) {
   const [isOpen, setIsOpen] = useState(false);

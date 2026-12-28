@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { FIELD_CLASS, LABEL_CLASS } from "./fieldStyles";
+import { FIELD_CLASS, LABEL_CLASS } from "@/components/common/fieldStyles";
 
 type Props = {
   defaultValue?: string;

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Folder } from "@/lib/bookmarks";
 import DeleteFolderModal from "./DeleteFolderModal";
-import IconActionButton, { TRASH_ICON } from "./IconActionButton";
+import IconActionButton, { TRASH_ICON } from "@/components/common/IconActionButton";
 
 type Props = {
   folder: Folder;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Folder } from "@/lib/bookmarks";
-import DeleteFolderButton from "./DeleteFolderButton";
-import EditFolderButton from "./EditFolderButton";
+import DeleteFolderButton from "@/components/folder/DeleteFolderButton";
+import EditFolderButton from "@/components/folder/EditFolderButton";
 
 type Props = {
   label: string;

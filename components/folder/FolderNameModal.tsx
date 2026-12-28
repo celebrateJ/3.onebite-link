@@ -2,10 +2,10 @@
 
 import { useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import CancelButton from "./CancelButton";
-import { FIELD_CLASS, LABEL_CLASS } from "./fieldStyles";
-import Modal from "./Modal";
-import SaveButton from "./SaveButton";
+import CancelButton from "@/components/common/CancelButton";
+import { FIELD_CLASS, LABEL_CLASS } from "@/components/common/fieldStyles";
+import Modal from "@/components/common/Modal";
+import SaveButton from "@/components/common/SaveButton";
 
 type Props = {
   title: string;
