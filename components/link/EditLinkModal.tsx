@@ -2,9 +2,9 @@
 
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { updateLink } from "@/app/actions/links";
 import type { Bookmark } from "@/lib/bookmarks";
 import { fetchOpenGraph, getLinkErrorMessage } from "@/lib/fetch-open-graph";
-import { useBookmarks } from "./BookmarksProvider";
 import CancelButton from "@/components/common/CancelButton";
 import { FIELD_CLASS, LABEL_CLASS } from "@/components/common/fieldStyles";
 import FolderSelect from "@/components/folder/FolderSelect";
@@ -20,7 +20,6 @@ type Props = {
 
 export default function EditLinkModal({ bookmark, onClose }: Props) {
   const { folders } = useFolders();
-  const { updateBookmark } = useBookmarks();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [title, setTitle] = useState(bookmark.title);
   const [isPending, setIsPending] = useState(false);
@@ -44,26 +43,20 @@ export default function EditLinkModal({ bookmark, onClose }: Props) {
       description: String(formData.get("description")).trim(),
     };
 
-    if (url === bookmark.url) {
-      close();
-      updateBookmark(bookmark.id, changes);
-      return;
-    }
-
-    // 주소가 바뀌면 썸네일도 새 페이지의 것으로 바꾼다. 제목과 설명은 입력한 값을 쓴다
     setIsPending(true);
     setError("");
     try {
-      const openGraph = await fetchOpenGraph(url);
+      // 주소가 바뀌면 썸네일도 새 페이지의 것으로 바꾼다. 제목과 설명은 입력한 값을 쓴다
+      const page = url === bookmark.url ? bookmark : await fetchOpenGraph(url);
       // 기다리는 동안 모달을 닫았다면 저장하지 않는다
       if (!dialogRef.current?.open) return;
 
-      close();
-      updateBookmark(bookmark.id, {
+      await updateLink(bookmark.id, {
         ...changes,
-        url: openGraph.url,
-        thumbnail: openGraph.thumbnail,
+        url: page.url,
+        thumbnail: page.thumbnail,
       });
+      close();
     } catch (error) {
       setError(getLinkErrorMessage(error));
     } finally {
