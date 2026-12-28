@@ -57,3 +57,12 @@ export async function updateLink(id: string, link: Omit<Bookmark, "id">) {
   // 인덱스와 폴더 페이지가 바뀐 정보를 다시 불러오게 한다
   refresh();
 }
+
+export async function deleteLink(id: string) {
+  const supabase = createClient(await cookies());
+  const { error } = await supabase.from("links").delete().eq("id", id);
+  if (error) throw new Error(`링크 삭제 실패: ${error.message}`);
+
+  // 인덱스와 폴더 페이지가 삭제된 링크를 뺀 목록을 다시 불러오게 한다
+  refresh();
+}
