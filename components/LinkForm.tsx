@@ -1,10 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { createLink } from "@/app/actions/links";
 import { fetchOpenGraph, getLinkErrorMessage } from "@/lib/fetch-open-graph";
-import { useBookmarks } from "./BookmarksProvider";
 import FolderSelect from "./FolderSelect";
 import { useFolders } from "./FoldersProvider";
 import LinkInput from "./LinkInput";
@@ -12,13 +12,18 @@ import SaveButton from "./SaveButton";
 
 export default function LinkForm() {
   const { folders } = useFolders();
-  const { addBookmark } = useBookmarks();
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
+  // 상태는 다시 렌더링된 뒤에야 바뀌므로, 그 전의 연속 클릭까지 막으려면 ref가 필요하다
+  const isSubmittingRef = useRef(false);
   const [error, setError] = useState("");
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // 저장이 끝나기 전에 다시 제출되면 링크가 여러 개 추가되므로 막는다
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
+
     const form = e.currentTarget;
     const formData = new FormData(form);
     const url = String(formData.get("url")).trim();
@@ -28,13 +33,14 @@ export default function LinkForm() {
     setError("");
     try {
       const openGraph = await fetchOpenGraph(url);
-      addBookmark({ ...openGraph, folderId });
+      await createLink({ ...openGraph, folderId });
       // 이동한 뒤에도 페이지 상태가 유지되므로 다음 입력을 위해 비워둔다
       form.reset();
       router.push(`/folder/${encodeURIComponent(folderId)}`);
     } catch (error) {
       setError(getLinkErrorMessage(error));
     } finally {
+      isSubmittingRef.current = false;
       setIsPending(false);
     }
   };

@@ -5,8 +5,8 @@ import BookmarksProvider from "@/components/BookmarksProvider";
 import FoldersProvider from "@/components/FoldersProvider";
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
-import { bookmarks } from "@/lib/bookmarks";
 import { getFolders } from "@/lib/folders";
+import { getLinks } from "@/lib/links";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ko" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <FoldersProvider foldersPromise={getFolders()}>
-          <BookmarksProvider initialBookmarks={bookmarks}>
+          <BookmarksProvider bookmarksPromise={getLinks()}>
             <Header />
             <div className="flex flex-1 flex-col md:flex-row">
               <Suspense fallback={<Sidebar folders={[]} />}>
