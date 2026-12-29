@@ -120,3 +120,11 @@ body {
 .field[aria-invalid="true"] {
   border-color: var(--error);
 }
+
+.text-link {
+  transition: opacity 0.2s ease;
+}
+
+.text-link:hover {
+  opacity: 0.8;
+}
