@@ -29,7 +29,7 @@ export const updateSession = async (request: NextRequest) => {
   });
 
   // 이 호출이 만료된 세션을 갱신하고 setAll을 실행시킨다. 제거하지 말 것.
-  await supabase.auth.getClaims();
+  const { data } = await supabase.auth.getClaims();
 
-  return supabaseResponse;
+  return { response: supabaseResponse, isLoggedIn: Boolean(data?.claims) };
 };
