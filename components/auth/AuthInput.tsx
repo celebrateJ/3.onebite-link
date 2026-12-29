@@ -5,13 +5,24 @@ type Props = {
   type: "email" | "password";
   autoComplete: string;
   placeholder: string;
+  value?: string;
+  onValueChange?: (value: string) => void;
 };
 
-export default function AuthInput({ label, ...inputProps }: Props) {
+export default function AuthInput({
+  label,
+  onValueChange,
+  ...inputProps
+}: Props) {
   return (
     <label className={LABEL_CLASS}>
       {label}
-      <input {...inputProps} required className={FIELD_CLASS} />
+      <input
+        {...inputProps}
+        onChange={onValueChange && ((e) => onValueChange(e.target.value))}
+        required
+        className={FIELD_CLASS}
+      />
     </label>
   );
 }
