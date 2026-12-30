@@ -6,7 +6,7 @@ type Props = {
   label: string;
 };
 
-// 로그인과 회원가입 페이지를 서로 오가는 링크
+// 인증 관련 페이지를 서로 오가는 링크
 export default function AuthLink({ message, href, label }: Props) {
   return (
     <p className="mt-5 text-center text-[13px] leading-[1.4] text-[var(--text-sub)]">

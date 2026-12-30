@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 
-// 로그인과 회원가입 폼이 함께 쓰는 제출 상태와 오류 토스트
+// 인증 관련 폼들이 함께 쓰는 제출 상태와 오류 토스트
 export function useAuthSubmit() {
   const [isPending, setIsPending] = useState(false);
   // 상태는 다시 렌더링된 뒤에야 바뀌므로, 그 전의 연속 클릭까지 막으려면 ref가 필요하다

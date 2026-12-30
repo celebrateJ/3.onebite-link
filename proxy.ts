@@ -1,8 +1,13 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { updateSession } from "@/utils/supabase/middleware";
 
-// 로그인하지 않아도 볼 수 있는 페이지. 여기에 없는 페이지는 모두 로그인이 필요하다
-const PUBLIC_PATHS = ["/login", "/signup"];
+// 로그인하지 않아도 접근할 수 있는 경로. 여기에 없는 페이지는 모두 로그인이 필요하다
+const PUBLIC_PATHS = [
+  "/login",
+  "/signup",
+  "/forgot-password",
+  "/auth/callback",
+];
 
 export async function proxy(request: NextRequest) {
   const { response, isLoggedIn } = await updateSession(request);
