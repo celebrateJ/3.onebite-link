@@ -62,6 +62,20 @@ body {
   transform: scale(0.97);
 }
 
+.button-image-hover {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.button-image-hover:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.button-image-hover:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
 .card-hover {
   box-shadow: var(--shadow-card);
   transition: box-shadow 0.2s ease;

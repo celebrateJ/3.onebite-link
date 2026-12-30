@@ -4,8 +4,10 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Toast from "@/components/common/Toast";
 import { signIn } from "@/lib/sign-in";
+import { signInWithKakao } from "@/lib/sign-in-with-kakao";
 import AuthForm from "./AuthForm";
 import AuthInput from "./AuthInput";
+import KakaoLoginButton from "./KakaoLoginButton";
 import { useAuthSubmit } from "./useAuthSubmit";
 
 export default function LoginForm() {
@@ -37,6 +39,12 @@ export default function LoginForm() {
         submitLabel={isPending ? "로그인하는 중…" : "로그인"}
         disabled={!isFilled || isPending}
         onSubmit={handleSubmit}
+        footer={
+          <KakaoLoginButton
+            disabled={isPending}
+            onClick={() => submit(signInWithKakao)}
+          />
+        }
       >
         <AuthInput
           label="이메일"

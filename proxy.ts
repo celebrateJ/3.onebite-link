@@ -7,6 +7,7 @@ const PUBLIC_PATHS = [
   "/signup",
   "/forgot-password",
   "/auth/callback",
+  "/auth/callback/kakao",
 ];
 
 export async function proxy(request: NextRequest) {

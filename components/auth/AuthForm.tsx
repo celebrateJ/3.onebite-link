@@ -8,6 +8,8 @@ type Props = {
   disabled?: boolean;
   onSubmit: () => void;
   children: ReactNode;
+  // 제출 버튼 아래에 보여줄 내용
+  footer?: ReactNode;
 };
 
 export default function AuthForm({
@@ -15,6 +17,7 @@ export default function AuthForm({
   disabled,
   onSubmit,
   children,
+  footer,
 }: Props) {
   return (
     <form
@@ -28,6 +31,7 @@ export default function AuthForm({
     >
       {children}
       <SaveButton label={submitLabel} disabled={disabled} />
+      {footer}
     </form>
   );
 }
