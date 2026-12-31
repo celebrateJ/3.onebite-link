@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { ReactNode } from "react";
+import AccountChangeListener from "@/components/auth/AccountChangeListener";
 import ActiveSidebar from "@/components/layout/ActiveSidebar";
 import BookmarksProvider from "@/components/link/BookmarksProvider";
 import FoldersProvider from "@/components/folder/FoldersProvider";
@@ -13,6 +14,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   return (
     <FoldersProvider foldersPromise={getFolders()}>
       <BookmarksProvider bookmarksPromise={getLinks()}>
+        <AccountChangeListener />
         <Header />
         <div className="flex flex-1 flex-col md:flex-row">
           <Suspense fallback={<Sidebar folders={[]} />}>

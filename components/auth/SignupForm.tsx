@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { signUp } from "@/lib/sign-up";
 import Toast from "@/components/common/Toast";
@@ -9,7 +8,6 @@ import AuthInput from "./AuthInput";
 import { useAuthSubmit } from "./useAuthSubmit";
 
 export default function SignupForm() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
@@ -27,11 +25,12 @@ export default function SignupForm() {
     const isSuccess = await submit(() => signUp(email, password));
     if (!isSuccess) return;
 
-    // 이동한 뒤에도 페이지 상태가 유지되므로 입력한 정보를 비워둔다
+    // 뒤로 가기로 돌아왔을 때 남아 있지 않도록 입력한 정보를 비워둔다
     setEmail("");
     setPassword("");
     setPasswordConfirm("");
-    router.push("/");
+    // 이전 계정의 데이터가 남아 있을 수 있으므로 페이지를 새로 불러온다
+    window.location.replace("/");
   };
 
   return (
