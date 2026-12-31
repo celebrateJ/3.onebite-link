@@ -3,7 +3,8 @@ import { Suspense } from "react";
 import LinkForm from "@/components/link/LinkForm";
 
 export const metadata: Metadata = {
-  title: "새 링크 | 한입 링크",
+  title: "새 링크",
+  description: "저장하고 싶은 링크를 폴더에 추가하세요.",
 };
 
 export default function NewLinkPage() {

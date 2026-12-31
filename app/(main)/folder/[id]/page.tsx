@@ -10,7 +10,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const folders = await getFolders();
   const folder = folders.find((folder) => folder.id === id);
 
-  return folder ? { title: `${folder.name} | 한입 링크` } : {};
+  if (!folder) return {};
+
+  return {
+    title: folder.name,
+    description: `${folder.name} 폴더에 모아 둔 링크를 확인하세요.`,
+  };
 }
 
 export default function FolderPage({ params }: Props) {

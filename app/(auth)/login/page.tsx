@@ -4,7 +4,8 @@ import AuthLink from "@/components/auth/AuthLink";
 import LoginForm from "@/components/auth/LoginForm";
 
 export const metadata: Metadata = {
-  title: "로그인 | 한입 링크",
+  title: "로그인",
+  description: "한입 링크에 로그인하고 모아 둔 링크를 확인하세요.",
 };
 
 type Props = PageProps<"/login">;

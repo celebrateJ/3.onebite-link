@@ -3,7 +3,8 @@ import AuthLink from "@/components/auth/AuthLink";
 import SignupForm from "@/components/auth/SignupForm";
 
 export const metadata: Metadata = {
-  title: "회원가입 | 한입 링크",
+  title: "회원가입",
+  description: "한입 링크에 가입하고 링크를 폴더별로 정리해 보세요.",
 };
 
 export default function SignupPage() {
